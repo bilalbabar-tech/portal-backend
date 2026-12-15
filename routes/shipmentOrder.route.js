@@ -6,7 +6,7 @@ import { strictLimiter } from "../middlewares/expressRateLimiter.middleware.js";
 
 const router = Router();
 
-router.post("/", validateBodyMiddleware(), controller.shipmentOrderPost);
+router.post("/", validateBodyMiddleware(["estimatedPickupTime", "pickupTime", "cutOffTime", "estimatedTimeDeparture", "estimatedTimeArrival", "deliverDateTime"]), controller.shipmentOrderPost);
 router.get("/", auth, controller.shipmentOrderGet);
 router.put("/:shipmentOrderId", auth, controller.shipmentOrderUpdate);
 router.get("/analytics/overview", auth, controller.getAnalyticsOverview);

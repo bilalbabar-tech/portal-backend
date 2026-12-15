@@ -15,7 +15,7 @@ export const shipmentOrderPost = async (data, session = null) => {
 
 export const shipmentOrderGet = async (data) => {
   const {
-    shipmentDate,
+    pickupTime,
     shipmentDirection,
     page,
     limit,
@@ -23,23 +23,19 @@ export const shipmentOrderGet = async (data) => {
 
   const filter = { isActive: true };
 
-  console.log('ths is shipmentDate', shipmentDate)
-  console.log('ths is shipmentDate', typeof shipmentDate)
-  // return
-
-  if (shipmentDate && shipmentDate != 'undefined') {
+  if (pickupTime && pickupTime != 'undefined') {
     // Exact date match (start of day → end of day)
-    const start = new Date(shipmentDate);
+    const start = new Date(pickupTime);
     start.setHours(0, 0, 0, 0);
 
-    const end = new Date(shipmentDate);
+    const end = new Date(pickupTime);
     end.setHours(23, 59, 59, 999);
 
-    filter.shipmentDate = { $gte: start, $lte: end };
+    filter.pickupTime = { $gte: start, $lte: end };
   }
 
   if (shipmentDirection) {
-    filter.shipmentDirection = shipmentDirection; // "import" | "export"
+    filter.shipmentDirection = shipmentDirection; // "import" | "export" | "domestic"
   }
 
   console.log('filter', filter)

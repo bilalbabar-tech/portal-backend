@@ -28,6 +28,10 @@ const shipmentOrderSchema = new mongoose.Schema(
             type: String,
             required: true
         },
+        dropoffLocation: {
+            type: String,
+            required: true
+        },
         destination: {
             type: String,
             required: true
@@ -147,7 +151,7 @@ const shipmentOrderSchema = new mongoose.Schema(
         shipmentDirection: {
             type: String,
             required: true,
-            enum: ["import", "export", "transit"],
+            enum: ["import", "export", "transit", "domestic"],
         },
         createdBy: {
             name: {
