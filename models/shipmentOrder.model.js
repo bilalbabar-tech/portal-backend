@@ -2,6 +2,9 @@ import mongoose from "mongoose";
 
 const shipmentOrderSchema = new mongoose.Schema(
     {
+        masterAirwayBillNumber: {
+            type: String,
+        },
         studyName: {
             type: String,
             required: true
@@ -36,10 +39,10 @@ const shipmentOrderSchema = new mongoose.Schema(
             type: String,
             required: true
         },
-        pieceNo: {
-            type: Number,
-            required: true
-        },
+        // pieceNo: {
+        //     type: Number,
+        //     required: true
+        // },
         weight: {
             type: Number,
             required: true,
@@ -60,8 +63,8 @@ const shipmentOrderSchema = new mongoose.Schema(
         status: {
             type: String,
             enum: [
-                "in-progress", 
-                "completed", 
+                "in-progress",
+                "completed",
                 "pending",
                 "draft",
                 "booked",
@@ -90,12 +93,27 @@ const shipmentOrderSchema = new mongoose.Schema(
                     required: true,
                     min: 1,
                 },
+                length: {
+                    type: Number,
+                    required: true,
+                    min: 1,
+                },
+                width: {
+                    type: Number,
+                    required: true,
+                    min: 1,
+                },
+                height: {
+                    type: Number,
+                    required: true,
+                    min: 1,
+                },
             },
         ],
         dimension: {
-            length: { type: Number, required: true, min: 0 },
-            width: { type: Number, required: true, min: 0 },
-            height: { type: Number, required: true, min: 0 },
+            // length: { type: Number, required: true, min: 0 },
+            // width: { type: Number, required: true, min: 0 },
+            // height: { type: Number, required: true, min: 0 },
             volumetricWeight: { type: Number, required: true, min: 0 },
         },
         declareValue: {
